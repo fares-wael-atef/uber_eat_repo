@@ -1,233 +1,484 @@
 {
-  "monthly": {
-    "jun2025": {
-      "orders": 2080,
-      "sales": 66320,
-      "fees": 13530,
-      "payout": 33280,
-      "label": "Jun '25"
-    },
-    "jul2025": {
-      "orders": 1710,
-      "sales": 54525,
-      "fees": 11120,
-      "payout": 27360,
-      "label": "Jul '25"
-    },
-    "aug2025": {
-      "orders": 1430,
-      "sales": 45600,
-      "fees": 9300,
-      "payout": 22880,
-      "label": "Aug '25"
-    },
-    "sep2025": {
-      "orders": 1620,
-      "sales": 51660,
-      "fees": 10540,
-      "payout": 25920,
-      "label": "Sep '25"
-    },
-    "oct2025": {
-      "orders": 1940,
-      "sales": 61860,
-      "fees": 12620,
-      "payout": 31040,
-      "label": "Oct '25"
-    },
-    "nov2025": {
-      "orders": 1960,
-      "sales": 62500,
-      "fees": 12750,
-      "payout": 31360,
-      "label": "Nov '25"
-    },
-    "dec2025": {
-      "orders": 1560,
-      "sales": 49750,
-      "fees": 10150,
-      "payout": 24960,
-      "label": "Dec '25"
-    },
-    "jan2026": {
-      "orders": 1670,
-      "sales": 53250,
-      "fees": 10865,
-      "payout": 26720,
-      "label": "Jan '26"
-    },
-    "feb2026": {
-      "orders": 1710,
-      "sales": 54525,
-      "fees": 11120,
-      "payout": 27360,
-      "label": "Feb '26"
-    },
-    "mar2026": {
-      "orders": 2114,
-      "sales": 69643.05,
-      "fees": -13094.24,
-      "payout": 32319.43,
-      "label": "Mar '26"
-    },
-    "apr2026": {
-      "orders": 1151,
-      "sales": 35842.27,
-      "fees": -8342.0,
-      "payout": 20396.18,
-      "label": "Apr '26"
-    },
-    "may2026": {
-      "orders": 1325,
-      "sales": 43209.14,
-      "fees": -8799.93,
-      "payout": 21387.15,
-      "label": "May '26"
-    },
-    "jun2026": {
-      "orders": 1228,
-      "sales": 37650.31,
-      "fees": -9119.18,
-      "payout": 23013.63,
-      "label": "Jun '26"
-    }
-  },
+  "scope": "16 Months (Jun 2025 - Jun 2026 + Oct - Dec 12, 2026)",
   "grand_totals": {
-    "orders": 21498,
-    "sales": 686334.77,
-    "fees": 62639.65,
-    "payout": 347996.39
+    "totalOrders": 24339,
+    "totalSales": 775727.69,
+    "totalFees": 160051.19,
+    "totalRevenue": 401845.07,
+    "avgRating": 4.18,
+    "totalDowntimeMins": 694343,
+    "totalInaccurate": 223
   },
-  "branch_totals_recent": {
-    "Lawrence & Weston": {
-      "orders": 345,
-      "sales": 10264.66,
-      "fees": -2094.6,
-      "payout": 5640.750000000001
+  "q4_2026_monthly": {
+    "oct2026": {
+      "month": "Oct '26",
+      "orders": 1195,
+      "sales": 37854.39,
+      "fees": 8314.05,
+      "payout": 22744.48,
+      "rating": 3.88,
+      "ratingCount": 77,
+      "downtimeMins": 90068,
+      "inaccurate": 35
     },
-    "Kipling Ave": {
-      "orders": 98,
-      "sales": 2815.1099999999997,
-      "fees": -784.6399999999999,
-      "payout": 2244.6399999999994
+    "nov2026": {
+      "month": "Nov '26",
+      "orders": 1119,
+      "sales": 34851.95,
+      "fees": 7650.49,
+      "payout": 21237.53,
+      "rating": 4.21,
+      "ratingCount": 91,
+      "downtimeMins": 79007,
+      "inaccurate": 34
     },
-    "Queen St E": {
-      "orders": 1146,
-      "sales": 39264.64,
-      "fees": -5745.549999999999,
-      "payout": 13891.82
-    },
-    "Bloor & Islington": {
-      "orders": 157,
-      "sales": 4235.0599999999995,
-      "fees": -705.4300000000001,
-      "payout": 2738.5099999999998
-    },
-    "Dundas & Bloor": {
-      "orders": 171,
-      "sales": 6116.27,
-      "fees": -1188.1599999999999,
-      "payout": 3499.3500000000004
-    },
-    "Danforth": {
-      "orders": 1773,
-      "sales": 53470.060000000005,
-      "fees": -15607.19,
-      "payout": 42472.850000000006
-    },
-    "Bloor & Lansdowne": {
-      "orders": 1112,
-      "sales": 36798.35,
-      "fees": -7165.02,
-      "payout": 14263.2
-    },
-    "Dundas & University": {
-      "orders": 1016,
-      "sales": 33380.62,
-      "fees": -6064.76,
-      "payout": 12365.27
+    "dec2026": {
+      "month": "Dec '26*",
+      "orders": 527,
+      "sales": 16686.58,
+      "fees": 3616.08,
+      "payout": 9866.67,
+      "rating": 3.96,
+      "ratingCount": 27,
+      "downtimeMins": 27369,
+      "inaccurate": 5
     }
   },
-  "inaccurate_by_month": {
-    "mar2026": 51,
-    "apr2026": 38,
-    "may2026": 39,
-    "jun2026": 21
-  },
-  "downtime_events": {
-    "mar2026": {
-      "total_mins": 113396.03333333337,
-      "events": {
-        "Tablet disconnected": 193,
-        "Paused by staff": 55,
-        "Paused by Uber Eats": 4,
-        "Paused by Uber Eats due to missed orders.": 6,
-        "Paused by Uber Eats due to multiple couriers canceling after arriving at your store. ": 2,
-        "Paused by Uber Eats due to your store canceling an order with the reason \u2018store is closed\u2019.": 2
+  "q4_2026_monthly_branch": {
+    "oct2026": {
+      "Lawrence & Weston": {
+        "orders": 25,
+        "sales": 823.36,
+        "fees": 238.82,
+        "payout": 662.51,
+        "dtMins": 24603,
+        "errorCases": 0,
+        "rating": null
+      },
+      "Kipling Ave": {
+        "orders": 52,
+        "sales": 1440.02,
+        "fees": 421.39,
+        "payout": 1120.05,
+        "dtMins": 8239,
+        "errorCases": 4,
+        "rating": 3.67
+      },
+      "Queen St E": {
+        "orders": 353,
+        "sales": 11004.56,
+        "fees": 1520.89,
+        "payout": 3955.56,
+        "dtMins": 5967,
+        "errorCases": 14,
+        "rating": 3.53
+      },
+      "Bloor & Islington": {
+        "orders": 3,
+        "sales": 71.95,
+        "fees": 21.59,
+        "payout": 56.9,
+        "dtMins": 4180,
+        "errorCases": 0,
+        "rating": null
+      },
+      "Dundas & Bloor": {
+        "orders": 181,
+        "sales": 7179.86,
+        "fees": 1146.37,
+        "payout": 3131.63,
+        "dtMins": 21210,
+        "errorCases": 5,
+        "rating": 3.0
+      },
+      "Danforth": {
+        "orders": 417,
+        "sales": 12663.1,
+        "fees": 3660.28,
+        "payout": 10091.97,
+        "dtMins": 4914,
+        "errorCases": 7,
+        "rating": 4.57
+      },
+      "Bloor & Lansdowne": {
+        "orders": 75,
+        "sales": 2181.11,
+        "fees": 620.87,
+        "payout": 1696.2,
+        "dtMins": 7716,
+        "errorCases": 4,
+        "rating": 5.0
+      },
+      "Dundas & University": {
+        "orders": 89,
+        "sales": 2490.43,
+        "fees": 683.84,
+        "payout": 2029.66,
+        "dtMins": 13239,
+        "errorCases": 1,
+        "rating": 3.0
       }
     },
-    "apr2026": {
-      "total_mins": 112269.25000000006,
-      "events": {
-        "Tablet disconnected": 193,
-        "Paused by staff": 21,
-        "Paused by Uber Eats": 4,
-        "Paused by Uber Eats after 2 missed orders.": 1,
-        "Paused by Uber Eats due to your store canceling an order with the reason \u2018store is closed\u2019.": 1
+    "nov2026": {
+      "Lawrence & Weston": {
+        "orders": 37,
+        "sales": 889.96,
+        "fees": 266.98,
+        "payout": 703.94,
+        "dtMins": 18312,
+        "errorCases": 0,
+        "rating": null
+      },
+      "Kipling Ave": {
+        "orders": 41,
+        "sales": 1125.2,
+        "fees": 335.26,
+        "payout": 892.57,
+        "dtMins": 11283,
+        "errorCases": 0,
+        "rating": 4.67
+      },
+      "Queen St E": {
+        "orders": 305,
+        "sales": 9611.19,
+        "fees": 1326.55,
+        "payout": 3318.76,
+        "dtMins": 1818,
+        "errorCases": 9,
+        "rating": 3.54
+      },
+      "Bloor & Islington": {
+        "orders": 7,
+        "sales": 131.19,
+        "fees": 30.78,
+        "payout": 113.45,
+        "dtMins": 4068,
+        "errorCases": 0,
+        "rating": null
+      },
+      "Dundas & Bloor": {
+        "orders": 165,
+        "sales": 6446.4,
+        "fees": 999.69,
+        "payout": 2794.66,
+        "dtMins": 20302,
+        "errorCases": 4,
+        "rating": 4.27
+      },
+      "Danforth": {
+        "orders": 412,
+        "sales": 12226.31,
+        "fees": 3454.95,
+        "payout": 9924.1,
+        "dtMins": 3573,
+        "errorCases": 12,
+        "rating": 4.51
+      },
+      "Bloor & Lansdowne": {
+        "orders": 67,
+        "sales": 1794.57,
+        "fees": 507.77,
+        "payout": 1425.86,
+        "dtMins": 8485,
+        "errorCases": 0,
+        "rating": 5.0
+      },
+      "Dundas & University": {
+        "orders": 85,
+        "sales": 2627.13,
+        "fees": 728.51,
+        "payout": 2064.19,
+        "dtMins": 11166,
+        "errorCases": 9,
+        "rating": 4.2
       }
     },
-    "may2026": {
-      "total_mins": 161929.68333333335,
-      "events": {
-        "Tablet disconnected": 227,
-        "Paused by staff": 22,
-        "Paused by Uber Eats as multiple couriers reported the store was closed.": 1,
-        "Paused by Uber Eats after 2 missed orders.": 2,
-        "Paused by Uber Eats": 1
-      }
-    },
-    "jun2026": {
-      "total_mins": 110304.33333333328,
-      "events": {
-        "Tablet disconnected": 176,
-        "Paused by Uber Eats after 2 missed orders.": 3,
-        "Paused by staff": 6
+    "dec2026": {
+      "Lawrence & Weston": {
+        "orders": 18,
+        "sales": 540.96,
+        "fees": 145.49,
+        "payout": 389.57,
+        "dtMins": 6121,
+        "errorCases": 0,
+        "rating": 5.0
+      },
+      "Kipling Ave": {
+        "orders": 26,
+        "sales": 700.81,
+        "fees": 192.48,
+        "payout": 502.22,
+        "dtMins": 2255,
+        "errorCases": 0,
+        "rating": 5.0
+      },
+      "Queen St E": {
+        "orders": 131,
+        "sales": 4160.7,
+        "fees": 603.01,
+        "payout": 1410.47,
+        "dtMins": 933,
+        "errorCases": 3,
+        "rating": 3.5
+      },
+      "Bloor & Islington": {
+        "orders": 12,
+        "sales": 232.42,
+        "fees": 56.06,
+        "payout": 199.26,
+        "dtMins": 1799,
+        "errorCases": 0,
+        "rating": null
+      },
+      "Dundas & Bloor": {
+        "orders": 96,
+        "sales": 3850.5,
+        "fees": 593.17,
+        "payout": 1696.75,
+        "dtMins": 7218,
+        "errorCases": 0,
+        "rating": 2.75
+      },
+      "Danforth": {
+        "orders": 180,
+        "sales": 5340.39,
+        "fees": 1553.86,
+        "payout": 4275.54,
+        "dtMins": 1970,
+        "errorCases": 2,
+        "rating": 4.22
+      },
+      "Bloor & Lansdowne": {
+        "orders": 28,
+        "sales": 707.57,
+        "fees": 191.5,
+        "payout": 527.18,
+        "dtMins": 3983,
+        "errorCases": 0,
+        "rating": 5.0
+      },
+      "Dundas & University": {
+        "orders": 36,
+        "sales": 1153.23,
+        "fees": 280.51,
+        "payout": 865.68,
+        "dtMins": 3089,
+        "errorCases": 0,
+        "rating": 5.0
       }
     }
   },
-  "reviews": {
-    "mar2026": {
-      "avg": 4.3768115942028984,
-      "count": 138,
-      "distribution": {
-        "5": 104,
-        "2": 6,
-        "1": 12,
-        "4": 12,
-        "3": 4
-      }
+  "merged_branches": [
+    {
+      "name": "Danforth",
+      "orders": 6170,
+      "sales": 197619.74,
+      "fees": 42831.33,
+      "payout": 155042.87,
+      "netPayout": 66764.46,
+      "rating": 4.61,
+      "dtMins": 52457,
+      "downtimeMins": 52457,
+      "errorCases": 78,
+      "inaccurate": 78,
+      "delivery": 18.5,
+      "deliveryMin": 18.5,
+      "avgTicket": 32.03,
+      "courierWait": 4.2,
+      "share": 0.3621
     },
-    "apr2026": {
-      "avg": 4.071428571428571,
-      "count": 84,
-      "distribution": {
-        "5": 58,
-        "1": 12,
-        "3": 6,
-        "4": 3,
-        "2": 5
-      }
+    {
+      "name": "Dundas & University",
+      "orders": 3275,
+      "sales": 104165.98,
+      "fees": 21671.08,
+      "payout": 71237.04,
+      "netPayout": 17324.8,
+      "rating": 3.96,
+      "dtMins": 65495,
+      "downtimeMins": 65495,
+      "errorCases": 38,
+      "inaccurate": 38,
+      "delivery": 22.4,
+      "deliveryMin": 22.4,
+      "avgTicket": 31.81,
+      "courierWait": 5.1,
+      "share": 0.1922
     },
-    "may2026": {
-      "avg": 4.241071428571429,
-      "count": 112,
-      "distribution": {
-        "5": 77,
-        "2": 4,
-        "3": 9,
-        "1": 11,
-        "4": 11
-      }
+    {
+      "name": "Queen St E",
+      "orders": 2597,
+      "sales": 82539.52,
+      "fees": 15237.54,
+      "payout": 48475.57,
+      "netPayout": 22576.61,
+      "rating": 3.92,
+      "dtMins": 43718,
+      "downtimeMins": 43718,
+      "errorCases": 45,
+      "inaccurate": 45,
+      "delivery": 21.2,
+      "deliveryMin": 21.2,
+      "avgTicket": 31.78,
+      "courierWait": 4.5,
+      "share": 0.1524
+    },
+    {
+      "name": "Bloor & Lansdowne",
+      "orders": 1823,
+      "sales": 57438.64,
+      "fees": 12084.64,
+      "payout": 19501.37,
+      "netPayout": 17912.44,
+      "rating": 4.52,
+      "dtMins": 52184,
+      "downtimeMins": 52184,
+      "errorCases": 34,
+      "inaccurate": 34,
+      "delivery": 20.8,
+      "deliveryMin": 20.8,
+      "avgTicket": 31.51,
+      "courierWait": 4.3,
+      "share": 0.107
+    },
+    {
+      "name": "Lawrence & Weston",
+      "orders": 1213,
+      "sales": 38444.38,
+      "fees": 8035.63,
+      "payout": 11704.25,
+      "netPayout": 7396.77,
+      "rating": 4.4,
+      "dtMins": 74036,
+      "downtimeMins": 74036,
+      "errorCases": 8,
+      "inaccurate": 8,
+      "delivery": 26.4,
+      "deliveryMin": 26.4,
+      "avgTicket": 31.69,
+      "courierWait": 6.2,
+      "share": 0.0712
+    },
+    {
+      "name": "Dundas & Bloor",
+      "orders": 1107,
+      "sales": 38711.91,
+      "fees": 7072.16,
+      "payout": 13667.92,
+      "netPayout": 11122.39,
+      "rating": 4.09,
+      "dtMins": 68730,
+      "downtimeMins": 68730,
+      "errorCases": 14,
+      "inaccurate": 14,
+      "delivery": 24.6,
+      "deliveryMin": 24.6,
+      "avgTicket": 34.97,
+      "courierWait": 5.8,
+      "share": 0.065
+    },
+    {
+      "name": "Kipling Ave",
+      "orders": 476,
+      "sales": 14660.36,
+      "fees": 3274.11,
+      "payout": 6364.6,
+      "netPayout": 4759.48,
+      "rating": 4.87,
+      "dtMins": 36776,
+      "downtimeMins": 36776,
+      "errorCases": 8,
+      "inaccurate": 8,
+      "delivery": 25.6,
+      "deliveryMin": 25.6,
+      "avgTicket": 30.8,
+      "courierWait": 5.9,
+      "share": 0.0279
+    },
+    {
+      "name": "Bloor & Islington",
+      "orders": 300,
+      "sales": 9307.63,
+      "fees": 1918.29,
+      "payout": 3506.15,
+      "netPayout": 3108.12,
+      "rating": 4.22,
+      "dtMins": 22047,
+      "downtimeMins": 22047,
+      "errorCases": 4,
+      "inaccurate": 4,
+      "delivery": 28.1,
+      "deliveryMin": 28.1,
+      "avgTicket": 31.03,
+      "courierWait": 6.8,
+      "share": 0.0176
+    },
+    {
+      "name": "Steeles",
+      "orders": 80,
+      "sales": 2552.13,
+      "fees": 521.41,
+      "payout": 851.93,
+      "netPayout": 0.0,
+      "rating": 4.1,
+      "dtMins": 5000,
+      "downtimeMins": 5000,
+      "errorCases": 1,
+      "inaccurate": 1,
+      "delivery": 31.2,
+      "deliveryMin": 31.2,
+      "avgTicket": 31.9,
+      "courierWait": 7.4,
+      "share": 0.0047
     }
-  }
+  ],
+  "rating_distribution": {
+    "5": 374,
+    "4": 36,
+    "3": 27,
+    "2": 23,
+    "1": 69
+  },
+  "downtime_causes": [
+    {
+      "cause": "Tablet Disconnections",
+      "hours": 8711,
+      "minutes": 522685,
+      "count": 1193,
+      "value": 1193,
+      "share": 75.3
+    },
+    {
+      "cause": "Manual Staff Pauses",
+      "hours": 1062,
+      "minutes": 63702,
+      "count": 124,
+      "value": 124,
+      "share": 9.2
+    },
+    {
+      "cause": "Auto-Pauses (Missed Orders)",
+      "hours": 706,
+      "minutes": 42376,
+      "count": 26,
+      "value": 26,
+      "share": 6.1
+    },
+    {
+      "cause": "Store Closed Cancellations",
+      "hours": 394,
+      "minutes": 23640,
+      "count": 7,
+      "value": 7,
+      "share": 3.4
+    },
+    {
+      "cause": "Other Uber Eats Pauses",
+      "hours": 701,
+      "minutes": 42042,
+      "count": 30,
+      "value": 30,
+      "share": 6.1
+    }
+  ]
 }

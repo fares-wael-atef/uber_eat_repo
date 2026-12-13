@@ -144,8 +144,8 @@ window.ChartManager = (function () {
     xAxis.get("renderer").labels.template.setAll({ fill: mutedColor(), fontSize: 10 });
     xAxis.get("renderer").grid.template.setAll({ stroke: gridColor(), strokeWidth: 1, strokeDasharray: [4, 3] });
 
-    const data = D.getFilteredBranchList().map((b, i) => ({
-      branch: b, revenue: D.rawBranchData[b].netPayout,
+    const data = D.getBranchList().map((b, i) => ({
+      branch: b.name, revenue: b.payout || b.netPayout || 0,
       columnSettings: { fill: PALETTE[i % PALETTE.length], stroke: PALETTE[i % PALETTE.length] }
     })).sort((a, b) => b.revenue - a.revenue);
 
@@ -186,7 +186,7 @@ window.ChartManager = (function () {
     series.labels.template.set("visible", false);
     series.slices.template.setAll({ tooltipText: "{category}: {value} reviews ({valuePercentTotal.formatNumber('0.0')}%)", strokeWidth: 2, stroke: bgColor() });
 
-    series.data.setAll(D.ratingDistribution);
+    series.data.setAll(D.getRatingDistribution ? D.getRatingDistribution() : D.ratingDistribution);
     createTopLegend(root, chart, series.dataItems);
     series.appear(1000, 100);
     chart.appear(1000, 100);
@@ -205,7 +205,7 @@ window.ChartManager = (function () {
     series.labels.template.set("visible", false);
     series.slices.template.setAll({ tooltipText: "{category}: {value} orders ({valuePercentTotal.formatNumber('0.0')}%)", strokeWidth: 2, stroke: bgColor() });
 
-    series.data.setAll(D.orderChannels);
+    series.data.setAll(D.getOrderChannels ? D.getOrderChannels() : D.orderChannels);
     createTopLegend(root, chart, series.dataItems);
     series.appear(1000, 100);
     chart.appear(1000, 100);
@@ -276,7 +276,8 @@ window.ChartManager = (function () {
     }));
     xAxis.get("renderer").labels.template.setAll({ fill: mutedColor(), fontSize: 11 });
     xAxis.get("renderer").grid.template.setAll({ stroke: gridColor(), strokeWidth: 1 });
-    xAxis.data.setAll(D.hourlyData);
+    const hData = D.getHourlyData ? D.getHourlyData() : D.hourlyData;
+    xAxis.data.setAll(hData);
 
     const yAxis = chart.yAxes.push(am5xy.ValueAxis.new(root, {
       extraMax: 0.22, renderer: am5xy.AxisRendererY.new(root, {})
@@ -299,7 +300,7 @@ window.ChartManager = (function () {
       });
     });
 
-    series.data.setAll(D.hourlyData);
+    series.data.setAll(D.getHourlyData ? D.getHourlyData() : D.hourlyData);
     series.appear(1000, 100);
     chart.appear(1000, 100);
   }
@@ -679,7 +680,7 @@ window.ChartManager = (function () {
     series.labels.template.set("visible", false);
     series.slices.template.setAll({ tooltipText: "{category}: {value} min ({valuePercentTotal.formatNumber('0.0')}%)", strokeWidth: 2, stroke: bgColor() });
 
-    series.data.setAll(D.downtimeCauses);
+    series.data.setAll(D.getDowntimeCauses ? D.getDowntimeCauses() : D.downtimeCauses);
     createTopLegend(root, chart, series.dataItems);
     series.appear(1000, 100);
     chart.appear(1000, 100);
@@ -975,11 +976,12 @@ window.ChartManager = (function () {
       innerRadius: am5.percent(55), layout: root.verticalLayout
     }));
     const series = chart.series.push(am5percent.PieSeries.new(root, { valueField: "count", categoryField: "type" }));
-    series.get("colors").set("colors", D.issueTypes.map(t => am5.color(t.color)));
+    const iTypes = D.getIssueTypes ? D.getIssueTypes() : D.issueTypes;
+    series.get("colors").set("colors", iTypes.map(t => am5.color(t.color)));
     series.labels.template.set("visible", false);
     series.slices.template.setAll({ tooltipText: "{category}: {value} cases ({valuePercentTotal.formatNumber('0.0')}%)", strokeWidth: 2, stroke: bgColor() });
 
-    series.data.setAll(D.issueTypes);
+    series.data.setAll(iTypes);
     createTopLegend(root, chart, series.dataItems);
     series.appear(1000, 100);
     chart.appear(1000, 100);
@@ -1071,8 +1073,9 @@ window.ChartManager = (function () {
       });
     });
 
-    yAxis.data.setAll(D.topInaccurateItems);
-    series.data.setAll(D.topInaccurateItems);
+    const topInacc = D.getTopInaccurateItems ? D.getTopInaccurateItems() : D.topInaccurateItems;
+    yAxis.data.setAll(topInacc);
+    series.data.setAll(topInacc);
     series.appear(1000, 100);
     chart.appear(1000, 100);
   }

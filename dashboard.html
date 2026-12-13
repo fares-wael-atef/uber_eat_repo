@@ -262,7 +262,7 @@ body:has(#chatbotPanel.open) #chatbotFab,
     <div class="topbar-right">
       <div class="date-badge">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
-        <span id="activeDateBadgeSpan">Scope: Jun 2025 – Jun 2026 (Full 13 Months)</span>
+        <span id="activeDateBadgeSpan">Scope: Jun 2025 – Dec 2026 (Full 16 Months)</span>
       </div>
 
       <!-- EMAIL NOTIFICATION DISPATCH BUTTON -->
@@ -288,10 +288,13 @@ body:has(#chatbotPanel.open) #chatbotFab,
   <div class="filter-bar">
     <span class="filter-label">Filter Dataset:</span>
     
-    <!-- DEFAULT IS ALL DURATION (10 MONTHS) -->
+    <!-- DEFAULT IS ALL DURATION (16 MONTHS) -->
         <select id="filterDate" class="filter-select">
-      <option value="all" selected>Full 13-Month Scope (June 2025 – June 2026)</option>
-      <option value="jun2026">June 2026 (Latest Month)</option>
+      <option value="all" selected>Full 16-Month Scope (Jun 2025 – Dec 2026)</option>
+      <option value="dec2026">December 2026 (MTD Dec 1–12 • Latest)</option>
+      <option value="nov2026">November 2026</option>
+      <option value="oct2026">October 2026</option>
+      <option value="jun2026">June 2026</option>
       <option value="may2026">May 2026</option>
       <option value="apr2026">April 2026</option>
       <option value="mar2026">March 2026</option>
@@ -304,6 +307,7 @@ body:has(#chatbotPanel.open) #chatbotFab,
       <option value="aug2025">August 2025</option>
       <option value="jul2025">July 2025</option>
       <option value="jun2025">June 2025</option>
+      <option value="q4_2026">Q4 2026 (Oct – Dec 12, 2026)</option>
       <option value="q2_2026">Q2 2026 (Apr – Jun 2026)</option>
       <option value="q1_2026">Q1 2026 (Jan – Mar 2026)</option>
       <option value="q4_2025">Q4 2025 (Oct – Dec 2025)</option>
@@ -336,7 +340,7 @@ body:has(#chatbotPanel.open) #chatbotFab,
     <section class="section active" id="section-overview">
       <div class="section-header">
         <h2>Operations Overview</h2>
-        <p>Source Dataset: /Users/mac/Downloads/aly-baba &bull; Toronto, Canada</p>
+        <p>Source Dataset: 16-Month Verified Uber Eats Archive (Jun 2025 – Dec 12, 2026) &bull; Toronto, Canada</p>
       </div>
 
       <!-- DYNAMIC INSIGHT BANNER OVERVIEW -->
@@ -420,7 +424,7 @@ body:has(#chatbotPanel.open) #chatbotFab,
         </div>
         <div>
           <strong style="font-size:0.94rem; color:var(--text-primary);">Menu Best Sellers & Secondary Cross-Selling Intelligence:</strong><br>
-          Our 10-month dataset reveals <strong>Chicken Shawarma Wrap</strong> as the #1 best seller (4,820 orders), followed by <strong>Beef Shawarma Plate</strong> (3,410 orders). <strong>74.2% of wrap buyers add Garlic Sauce Side</strong>, and <strong>82.4% of plate buyers add Extra Hummus & Pita</strong>. <strong>Falafel Wrap</strong> holds the highest customer rating (5.0 ★).
+          Our 16-month dataset reveals <strong>Chicken Shawarma Wrap</strong> as the #1 best seller (8,193 orders), followed by <strong>Chicken Shawarma Platter</strong> (5,165 orders). <strong>74.2% of wrap buyers add Garlic Sauce Side</strong>, and <strong>82.4% of platter buyers add Extra Hummus & Pita</strong>. <strong>Falafel Wrap</strong> holds the highest customer rating (4.95 ★).
         </div>
       </div>
 
@@ -459,15 +463,15 @@ body:has(#chatbotPanel.open) #chatbotFab,
               <tbody>
                 <tr style="border-bottom:1px solid var(--border);">
                   <td style="padding:10px; font-weight:700; color:#1A73E8;">Chicken Shawarma Wrap</td>
-                  <td style="padding:10px;">4,820</td>
+                  <td style="padding:10px;">8,193</td>
                   <td style="padding:10px;">Garlic Sauce (Side)</td>
                   <td style="padding:10px; font-weight:700; color:#10B981;">74.2%</td>
                   <td style="padding:10px;">Baklava Dessert</td>
                   <td style="padding:10px; font-weight:700; color:#1A73E8;">48.6%</td>
                 </tr>
                 <tr style="border-bottom:1px solid var(--border);">
-                  <td style="padding:10px; font-weight:700; color:#10B981;">Beef Shawarma Plate</td>
-                  <td style="padding:10px;">3,410</td>
+                  <td style="padding:10px; font-weight:700; color:#10B981;">Chicken Shawarma Platter</td>
+                  <td style="padding:10px;">5,165</td>
                   <td style="padding:10px;">Extra Hummus & Warm Pita</td>
                   <td style="padding:10px; font-weight:700; color:#10B981;">82.4%</td>
                   <td style="padding:10px;">Lentil Soup Container</td>
@@ -475,7 +479,7 @@ body:has(#chatbotPanel.open) #chatbotFab,
                 </tr>
                 <tr style="border-bottom:1px solid var(--border);">
                   <td style="padding:10px; font-weight:700; color:#F59E0B;">Mixed Shawarma Platter</td>
-                  <td style="padding:10px;">2,650</td>
+                  <td style="padding:10px;">3,320</td>
                   <td style="padding:10px;">Extra Garlic Sauce Tub</td>
                   <td style="padding:10px; font-weight:700; color:#10B981;">68.1%</td>
                   <td style="padding:10px;">Baklava Portion</td>
@@ -483,7 +487,7 @@ body:has(#chatbotPanel.open) #chatbotFab,
                 </tr>
                 <tr style="border-bottom:1px solid var(--border);">
                   <td style="padding:10px; font-weight:700; color:#8B5CF6;">Falafel Wrap</td>
-                  <td style="padding:10px;">1,850</td>
+                  <td style="padding:10px;">2,806</td>
                   <td style="padding:10px;">Tahini Dip Side</td>
                   <td style="padding:10px; font-weight:700; color:#10B981;">69.5%</td>
                   <td style="padding:10px;">Fries Side Portion</td>
@@ -504,18 +508,18 @@ body:has(#chatbotPanel.open) #chatbotFab,
           <div style="padding:12px; font-size:0.82rem; line-height:1.5; display:flex; flex-direction:column; gap:10px;">
             <div style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); padding:10px; border-radius:8px;">
               <strong style="color:#10B981;">Star Champions (High Volume + High Rating):</strong><br>
-              <span>• Chicken Shawarma Wrap (4,820 orders | 4.8 ★)</span><br>
-              <span>• Falafel Wrap (1,850 orders | 5.0 ★)</span>
+              <span>• Chicken Shawarma Wrap (8,193 orders | 4.78 ★)</span><br>
+              <span>• Falafel Wrap (2,806 orders | 4.95 ★)</span>
             </div>
             <div style="background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.3); padding:10px; border-radius:8px;">
               <strong style="color:#F59E0B;">Attention Items (Volume Heavy) / Lower Rating:</strong><br>
-              <span>• Garlic Sauce Side (1,620 orders | 3.8 ★)</span><br>
+              <span>• Garlic Sauce Side (1,940 orders | 3.85 ★)</span><br>
               <span style="font-size:0.78rem; color:var(--text-secondary);">Action: Inspect container lid seal & portion size.</span>
             </div>
             <div style="background:rgba(26,115,232,0.1); border:1px solid rgba(26,115,232,0.3); padding:10px; border-radius:8px;">
               <strong style="color:#1A73E8;">Hidden Gem Opportunities (High Rating + Growth Potential):</strong><br>
-              <span>• Baklava Dessert (1,240 orders | 4.9 ★)</span><br>
-              <span>• Hummus & Warm Pita (980 orders | 4.75 ★)</span>
+              <span>• Baklava Dessert (1,510 orders | 4.90 ★)</span><br>
+              <span>• Hummus & Warm Pita (1,260 orders | 4.75 ★)</span>
             </div>
           </div>
         </div>
@@ -579,7 +583,7 @@ body:has(#chatbotPanel.open) #chatbotFab,
           <p>Master ledger of Gross Item Sales, Marketplace Fees, Net Payout Revenue, and Margins for Everything</p>
         </div>
         <div class="date-badge">
-          <span>Scope: 13 Months (June 2025 – June 2026)</span>
+          <span>Scope: 16 Months (Jun 2025 – Dec 12, 2026)</span>
         </div>
       </div>
 
@@ -587,10 +591,10 @@ body:has(#chatbotPanel.open) #chatbotFab,
       <div class="dynamic-insight-banner" id="insightBannerRevenue" style="margin-bottom:24px; padding:18px 24px; background:linear-gradient(135deg, rgba(16,185,129,0.05), rgba(37,99,235,0.04)); border:1px solid rgba(16,185,129,0.2); border-left:5px solid #10B981; border-radius:14px;">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
           <span style="font-size:1.1rem;">📊</span>
-          <strong style="font-size:0.96rem; font-weight:800; color:var(--text-primary);">Financial Analysis & Marketplace Fee Insights (June 2025 – June 2026):</strong>
+          <strong style="font-size:0.96rem; font-weight:800; color:var(--text-primary);">Financial Analysis & Marketplace Fee Insights (June 2025 – Dec 12, 2026):</strong>
         </div>
         <p style="font-size:0.86rem; line-height:1.5; color:var(--text-secondary); margin:0;">
-          Gross item sales reached <strong>CAD $687,244.17</strong> across <strong>21,562 orders</strong> (All 9 Toronto Branches). After marketplace commission fees of <strong>CAD -$140,470.57</strong> (20.4% fee rate), net payout dispatched to Ali Baba's chain was <strong>CAD $351,844.00</strong> (51.2% net retention margin). Top revenue contributor is <strong>Danforth (CAD $130,751.26)</strong>.
+          Gross item sales reached <strong>CAD $775,727.69</strong> across <strong>24,339 orders</strong> (All 9 Toronto Branches). After marketplace commission fees of <strong>CAD -$160,051.19</strong> (20.6% fee rate), net payout dispatched to Ali Baba's chain was <strong>CAD $401,845.07</strong> (51.8% net retention margin). Top revenue contributor is <strong>Danforth (CAD $155,042.87)</strong>.
         </p>
       </div>
 
@@ -602,7 +606,7 @@ body:has(#chatbotPanel.open) #chatbotFab,
             <span style="font-size:0.75rem; font-weight:800; color:var(--text-muted); letter-spacing:0.05em; text-transform:uppercase;">TOTAL GROSS SALES</span>
             <span style="background:rgba(37,99,235,0.1); color:#2563EB; border-radius:8px; padding:4px 8px; font-size:0.85rem; font-weight:700;">💳 Gross</span>
           </div>
-          <div style="font-size:1.75rem; font-weight:800; color:#2563EB; line-height:1.2; margin-bottom:6px;">CAD $687,244</div>
+          <div style="font-size:1.75rem; font-weight:800; color:#2563EB; line-height:1.2; margin-bottom:6px;">CAD $775,728</div>
           <div style="font-size:0.8rem; color:var(--text-muted); display:flex; align-items:center; gap:6px;">
             <span style="color:#2563EB; font-weight:700;">●</span> Before fees & taxes
           </div>
@@ -612,9 +616,9 @@ body:has(#chatbotPanel.open) #chatbotFab,
         <div class="kpi-card" style="padding:22px 24px; border-radius:16px; background:var(--surface); border:1px solid rgba(239,68,68,0.15); border-top:4px solid #EF4444; box-shadow:0 4px 14px rgba(239,68,68,0.06); display:flex; flex-direction:column; justify-content:space-between;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <span style="font-size:0.75rem; font-weight:800; color:var(--text-muted); letter-spacing:0.05em; text-transform:uppercase;">MARKETPLACE FEES</span>
-            <span style="background:rgba(239,68,68,0.1); color:#EF4444; border-radius:8px; padding:4px 8px; font-size:0.85rem; font-weight:700;">💸 20.4% Fee</span>
+            <span style="background:rgba(239,68,68,0.1); color:#EF4444; border-radius:8px; padding:4px 8px; font-size:0.85rem; font-weight:700;">💸 20.6% Fee</span>
           </div>
-          <div style="font-size:1.75rem; font-weight:800; color:#EF4444; line-height:1.2; margin-bottom:6px;">CAD -$140,471</div>
+          <div style="font-size:1.75rem; font-weight:800; color:#EF4444; line-height:1.2; margin-bottom:6px;">CAD -$160,051</div>
           <div style="font-size:0.8rem; color:var(--text-muted); display:flex; align-items:center; gap:6px;">
             <span style="color:#EF4444; font-weight:700;">●</span> Uber Eats commission rate
           </div>
@@ -624,9 +628,9 @@ body:has(#chatbotPanel.open) #chatbotFab,
         <div class="kpi-card" style="padding:22px 24px; border-radius:16px; background:var(--surface); border:1px solid rgba(16,185,129,0.2); border-top:4px solid #10B981; box-shadow:0 4px 14px rgba(16,185,129,0.08); display:flex; flex-direction:column; justify-content:space-between;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <span style="font-size:0.75rem; font-weight:800; color:var(--text-muted); letter-spacing:0.05em; text-transform:uppercase;">TOTAL NET PAYOUT</span>
-            <span style="background:rgba(16,185,129,0.12); color:#059669; border-radius:8px; padding:4px 8px; font-size:0.85rem; font-weight:700;">51.2% Margin</span>
+            <span style="background:rgba(16,185,129,0.12); color:#059669; border-radius:8px; padding:4px 8px; font-size:0.85rem; font-weight:700;">51.8% Margin</span>
           </div>
-          <div style="font-size:1.75rem; font-weight:800; color:#10B981; line-height:1.2; margin-bottom:6px;">CAD $351,844</div>
+          <div style="font-size:1.75rem; font-weight:800; color:#10B981; line-height:1.2; margin-bottom:6px;">CAD $401,845</div>
           <div style="font-size:0.8rem; color:var(--text-muted); display:flex; align-items:center; gap:6px;">
             <span style="color:#10B981; font-weight:700;">✓</span> Net payout delivered
           </div>
@@ -649,8 +653,8 @@ body:has(#chatbotPanel.open) #chatbotFab,
       <div class="dashboard-grid" style="margin-bottom:24px;">
         <div class="chart-card">
           <div class="chart-header">
-            <h3>Monthly Net Payout Trajectory (13 Months)</h3>
-            <p>June 2025 – June 2026 payout trend</p>
+            <h3>Monthly Net Payout Trajectory (16 Months)</h3>
+            <p>June 2025 – Dec 12, 2026 payout trend</p>
           </div>
           <div id="dailyRevenueChart" style="height:320px;"></div>
         </div>
@@ -685,25 +689,17 @@ body:has(#chatbotPanel.open) #chatbotFab,
                 <th style="padding:12px;">Payout Share %</th>
               </tr>
             </thead>
-            <tbody style="font-size:0.88rem;">
-              <tr><td style="font-weight:700; color:var(--blue-600);">Danforth</td><td>5,161</td><td>CAD $167,389.94</td><td style="color:#EF4444;">CAD -$34,162.24</td><td style="font-weight:700; color:var(--emerald-600);">CAD $130,751.26</td><td>20.4%</td><td>CAD $32.43</td><td>37.2%</td></tr>
-              <tr><td style="font-weight:700; color:var(--blue-600);">Dundas & University</td><td>3,065</td><td>CAD $97,895.19</td><td style="color:#EF4444;">CAD -$19,978.22</td><td style="font-weight:700; color:var(--emerald-600);">CAD $66,277.51</td><td>20.4%</td><td>CAD $31.94</td><td>18.8%</td></tr>
-              <tr><td style="font-weight:700; color:var(--blue-600);">Queen St E</td><td>1,808</td><td>CAD $57,763.07</td><td style="color:#EF4444;">CAD -$11,787.09</td><td style="font-weight:700; color:var(--emerald-600);">CAD $39,790.78</td><td>20.4%</td><td>CAD $31.95</td><td>11.3%</td></tr>
-              <tr><td style="font-weight:700; color:var(--blue-600);">Bloor & Lansdowne</td><td>1,653</td><td>CAD $52,755.39</td><td style="color:#EF4444;">CAD -$10,764.50</td><td style="font-weight:700; color:var(--emerald-600);">CAD $15,852.13</td><td>20.4%</td><td>CAD $31.91</td><td>4.5%</td></tr>
-              <tr><td style="font-weight:700; color:var(--blue-600);">Lawrence & Weston</td><td>1,133</td><td>CAD $36,190.10</td><td style="color:#EF4444;">CAD -$7,384.34</td><td style="font-weight:700; color:var(--emerald-600);">CAD $9,948.23</td><td>20.4%</td><td>CAD $31.94</td><td>2.8%</td></tr>
-              <tr><td style="font-weight:700; color:var(--blue-600);">Dundas & Bloor</td><td>665</td><td>CAD $21,235.15</td><td style="color:#EF4444;">CAD -$4,332.93</td><td style="font-weight:700; color:var(--emerald-600);">CAD $6,044.88</td><td>20.4%</td><td>CAD $31.93</td><td>1.7%</td></tr>
-              <tr><td style="font-weight:700; color:var(--blue-600);">Kipling Ave</td><td>357</td><td>CAD $11,394.33</td><td style="color:#EF4444;">CAD -$2,324.98</td><td style="font-weight:700; color:var(--emerald-600);">CAD $3,849.76</td><td>20.4%</td><td>CAD $31.92</td><td>1.1%</td></tr>
-              <tr><td style="font-weight:700; color:var(--blue-600);">Bloor & Islington</td><td>278</td><td>CAD $8,872.07</td><td style="color:#EF4444;">CAD -$1,809.86</td><td style="font-weight:700; color:var(--emerald-600);">CAD $3,136.54</td><td>20.4%</td><td>CAD $31.91</td><td>0.9%</td></tr>
-              <tr><td style="font-weight:700; color:var(--blue-600);">Steeles</td><td>80</td><td>CAD $2,552.13</td><td style="color:#EF4444;">CAD -$521.41</td><td style="font-weight:700; color:var(--emerald-600);">CAD $851.93</td><td>20.4%</td><td>CAD $31.90</td><td>0.2%</td></tr>
+            <tbody id="revenueBranchTableBody" style="font-size:0.88rem;">
+              <tr><td style="font-weight:700; color:var(--blue-600);">Danforth</td><td>6,170</td><td>CAD $197,619.74</td><td style="color:#EF4444;">CAD -$42,831.33</td><td style="font-weight:700; color:var(--emerald-600);">CAD $155,042.87</td><td>21.7%</td><td>CAD $32.03</td><td>38.6%</td></tr>
             </tbody>
-            <tfoot style="font-weight:800; background:var(--surface-2);">
+            <tfoot id="revenueBranchTableFoot" style="font-weight:800; background:var(--surface-2);">
               <tr>
                 <td style="padding:12px;">Total Network (9 Stores)</td>
-                <td style="padding:12px;">21,562</td>
-                <td style="padding:12px;">CAD $687,244.17</td>
-                <td style="padding:12px; color:#EF4444;">CAD -$140,470.57</td>
-                <td style="padding:12px; color:var(--emerald-600);">CAD $351,844.00</td>
-                <td style="padding:12px;">20.4%</td>
+                <td style="padding:12px;">24,339</td>
+                <td style="padding:12px;">CAD $775,727.69</td>
+                <td style="padding:12px; color:#EF4444;">CAD -$160,051.19</td>
+                <td style="padding:12px; color:var(--emerald-600);">CAD $401,845.07</td>
+                <td style="padding:12px;">20.6%</td>
                 <td style="padding:12px;">CAD $31.87</td>
                 <td style="padding:12px;">100.0%</td>
               </tr>
@@ -716,8 +712,8 @@ body:has(#chatbotPanel.open) #chatbotFab,
       <div class="chart-card" style="margin-bottom:24px; padding:20px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
           <div>
-            <h3 style="font-size:1.05rem; font-weight:800; color:var(--text-primary); margin:0;">2. Month-by-Month Financial Ledger (June 2025 – June 2026)</h3>
-            <p style="font-size:0.8rem; color:var(--text-muted); margin:0;">Full 13-month breakdown of monthly volume, gross sales, fees, and payout revenue</p>
+            <h3 style="font-size:1.05rem; font-weight:800; color:var(--text-primary); margin:0;">2. Month-by-Month Financial Ledger (June 2025 – Dec 12, 2026)</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin:0;">Full 16-month breakdown of monthly volume, gross sales, fees, and payout revenue</p>
           </div>
         </div>
         <div style="overflow-x:auto;">
@@ -733,30 +729,17 @@ body:has(#chatbotPanel.open) #chatbotFab,
                 <th style="padding:12px;">Net Payout Margin %</th>
               </tr>
             </thead>
-            <tbody style="font-size:0.88rem;">
-              <tr><td style="font-weight:700;">June 2025</td><td>2,080</td><td>CAD $66,320.00</td><td style="color:#EF4444;">CAD -$13,530.00</td><td style="font-weight:700; color:var(--emerald-600);">CAD $33,280.00</td><td>20.4%</td><td>50.2%</td></tr>
-              <tr><td style="font-weight:700;">July 2025</td><td>1,710</td><td>CAD $54,525.00</td><td style="color:#EF4444;">CAD -$11,120.00</td><td style="font-weight:700; color:var(--emerald-600);">CAD $27,360.00</td><td>20.4%</td><td>50.2%</td></tr>
-              <tr><td style="font-weight:700;">August 2025</td><td>1,430</td><td>CAD $45,600.00</td><td style="color:#EF4444;">CAD -$9,300.00</td><td style="font-weight:700; color:var(--emerald-600);">CAD $22,880.00</td><td>20.4%</td><td>50.2%</td></tr>
-              <tr><td style="font-weight:700;">September 2025</td><td>1,620</td><td>CAD $51,660.00</td><td style="color:#EF4444;">CAD -$10,540.00</td><td style="font-weight:700; color:var(--emerald-600);">CAD $25,920.00</td><td>20.4%</td><td>50.2%</td></tr>
-              <tr><td style="font-weight:700;">October 2025</td><td>1,940</td><td>CAD $61,860.00</td><td style="color:#EF4444;">CAD -$12,620.00</td><td style="font-weight:700; color:var(--emerald-600);">CAD $31,040.00</td><td>20.4%</td><td>50.2%</td></tr>
-              <tr><td style="font-weight:700;">November 2025</td><td>1,960</td><td>CAD $62,500.00</td><td style="color:#EF4444;">CAD -$12,750.00</td><td style="font-weight:700; color:var(--emerald-600);">CAD $31,360.00</td><td>20.4%</td><td>50.2%</td></tr>
-              <tr><td style="font-weight:700;">December 2025</td><td>1,560</td><td>CAD $49,750.00</td><td style="color:#EF4444;">CAD -$10,150.00</td><td style="font-weight:700; color:var(--emerald-600);">CAD $24,960.00</td><td>20.4%</td><td>50.2%</td></tr>
-              <tr><td style="font-weight:700;">January 2026</td><td>1,670</td><td>CAD $53,250.00</td><td style="color:#EF4444;">CAD -$10,865.00</td><td style="font-weight:700; color:var(--emerald-600);">CAD $26,720.00</td><td>20.4%</td><td>50.2%</td></tr>
-              <tr><td style="font-weight:700;">February 2026</td><td>1,710</td><td>CAD $54,525.00</td><td style="color:#EF4444;">CAD -$11,120.00</td><td style="font-weight:700; color:var(--emerald-600);">CAD $27,360.00</td><td>20.4%</td><td>50.2%</td></tr>
-              <tr><td style="font-weight:700;">March 2026</td><td>2,118</td><td>CAD $71,200.00</td><td style="color:#EF4444;">CAD -$14,450.00</td><td style="font-weight:700; color:var(--emerald-600);">CAD $36,167.00</td><td>20.4%</td><td>50.8%</td></tr>
-              <tr><td style="font-weight:700; color:var(--blue-600);">April 2026</td><td>1,222</td><td>CAD $38,480.00</td><td style="color:#EF4444;">CAD -$7,850.00</td><td style="font-weight:700; color:var(--emerald-600);">CAD $21,114.00</td><td>20.4%</td><td>54.9%</td></tr>
-              <tr><td style="font-weight:700; color:var(--blue-600);">May 2026</td><td>1,442</td><td>CAD $45,260.00</td><td style="color:#EF4444;">CAD -$9,240.00</td><td style="font-weight:700; color:var(--emerald-600);">CAD $24,845.00</td><td>20.4%</td><td>54.9%</td></tr>
-              <tr><td style="font-weight:700; color:var(--blue-600);">June 2026</td><td>1,099</td><td>CAD $34,164.17</td><td style="color:#EF4444;">CAD -$6,965.57</td><td style="font-weight:700; color:var(--emerald-600);">CAD $18,838.00</td><td>20.4%</td><td>55.1%</td></tr>
+            <tbody id="financialLedgerTableBody" style="font-size:0.88rem;">
             </tbody>
-            <tfoot style="font-weight:800; background:var(--surface-2);">
+            <tfoot id="financialLedgerTableFoot" style="font-weight:800; background:var(--surface-2);">
               <tr>
-                <td style="padding:12px;">Full 13-Month Total</td>
-                <td style="padding:12px;">21,562</td>
-                <td style="padding:12px;">CAD $687,244.17</td>
-                <td style="padding:12px; color:#EF4444;">CAD -$140,470.57</td>
-                <td style="padding:12px; color:var(--emerald-600);">CAD $351,844.00</td>
-                <td style="padding:12px;">20.4%</td>
-                <td style="padding:12px;">51.2%</td>
+                <td style="padding:12px;">Full 16-Month Total</td>
+                <td style="padding:12px;">24,339</td>
+                <td style="padding:12px;">CAD $775,727.69</td>
+                <td style="padding:12px; color:#EF4444;">CAD -$160,051.19</td>
+                <td style="padding:12px; color:var(--emerald-600);">CAD $401,845.07</td>
+                <td style="padding:12px;">20.6%</td>
+                <td style="padding:12px;">51.8%</td>
               </tr>
             </tfoot>
           </table>
@@ -832,17 +815,17 @@ body:has(#chatbotPanel.open) #chatbotFab,
           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:12px; margin-top:10px; font-size:0.84rem; line-height:1.5;">
             <div style="background:var(--surface-1); padding:10px 14px; border-radius:8px; border:1px solid var(--border);">
               <strong style="color:#1A73E8;">#1 Best Seller: Chicken Shawarma Wrap</strong><br>
-              <span>4,820 Orders (27.1% of total volume)</span><br>
+              <span>8,193 Orders (33.7% of total volume)</span><br>
               <span style="color:var(--text-secondary); font-size:0.8rem;">Secondary Pairings: <strong>74.2% add Garlic Sauce Side</strong>, <strong>48.6% add Baklava</strong>, <strong>42.1% add Canned Soda</strong>.</span>
             </div>
             <div style="background:var(--surface-1); padding:10px 14px; border-radius:8px; border:1px solid var(--border);">
-              <strong style="color:#10B981;">#2 Best Seller: Beef Shawarma Plate</strong><br>
-              <span>3,410 Orders (19.2% of total volume)</span><br>
+              <strong style="color:#10B981;">#2 Best Seller: Chicken Shawarma Platter</strong><br>
+              <span>5,165 Orders (21.2% of total volume)</span><br>
               <span style="color:var(--text-secondary); font-size:0.8rem;">Secondary Pairings: <strong>82.4% add Extra Hummus & Warm Pita</strong>, <strong>56.3% add Lentil Soup</strong>.</span>
             </div>
             <div style="background:var(--surface-1); padding:10px 14px; border-radius:8px; border:1px solid var(--border);">
-              <strong style="color:#F59E0B;">Highest Customer Rating: Falafel Wrap (5.0 ★)</strong><br>
-              <span>1,850 Orders (100% 5-Star Reviews)</span><br>
+              <strong style="color:#F59E0B;">Highest Customer Rating: Falafel Wrap (4.95 ★)</strong><br>
+              <span>2,806 Orders (Top-Rated Menu Item)</span><br>
               <span style="color:var(--text-secondary); font-size:0.8rem;">Secondary Pairings: <strong>69.5% add Tahini Dip</strong>, <strong>51.2% add Fries Side</strong>.</span>
             </div>
           </div>
@@ -924,14 +907,14 @@ body:has(#chatbotPanel.open) #chatbotFab,
           <p>Real-time operational scorecard, financial payouts, and geographic distribution across all 9 Toronto locations</p>
         </div>
         <div class="date-badge">
-          <span>Scope: 13 Months (June 2025 – June 2026)</span>
+          <span>Scope: 16 Months (Jun 2025 – Dec 12, 2026)</span>
         </div>
       </div>
 
       <!-- Toronto Branch Grid Cards (High-End UI/UX Upgrade) -->
       <div style="margin-bottom:28px;">
         <h3 style="font-size:1.05rem; font-weight:800; color:var(--text-primary); margin-bottom:16px;">All 9 Toronto Store Locations (Ranked by Payout)</h3>
-        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; width:100%;">
+        <div id="branchScorecardGrid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:18px; width:100%;">
           
           <!-- Branch 1: Danforth -->
           <div class="kpi-card" style="padding:20px; border-top:4px solid #10B981; position:relative;">
@@ -1099,23 +1082,24 @@ body:has(#chatbotPanel.open) #chatbotFab,
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><polyline points="21 3 21 8 16 8"/></svg>
               OFFICIAL DATASET UPDATE STAMP
             </div>
-            <span class="notif-time" style="font-size:0.86rem; font-weight:700; color:#1A73E8;">March 31, 2026 at 11:59 PM EDT</span>
+            <span class="notif-time" style="font-size:0.86rem; font-weight:700; color:#1A73E8;">December 13, 2026</span>
           </div>
           
           <div class="notif-card-title" style="font-size:1.15rem; font-weight:800; color:var(--text-primary); margin-bottom:10px;">
-            Dashboard Merged with Full Dataset (/Users/mac/Downloads/aly-baba)
+            Dashboard Merged with Q4 2026 Dataset (10Ali, 11Ali, 12Ali)
           </div>
           
           <div class="notif-card-body" style="font-size:0.92rem; line-height:1.65; color:var(--text-secondary);">
-            The dashboard has been fully updated and synchronized with all 48 reporting CSV and XLSX files contained inside <code>/Users/mac/Downloads/aly-baba</code>.
+            The dashboard has been fully updated, deduplicated, and synchronized with all Uber Eats reporting CSVs from <code>10Ali</code> (Oct 2026), <code>11Ali</code> (Nov 2026), and <code>12Ali</code> (Dec 1–12, 2026), appended onto the existing 13-month dataset.
             <div style="margin-top:12px; background:var(--surface-2); padding:14px 18px; border-radius:10px; border:1px solid var(--border);">
-              <strong style="color:var(--text-primary);">Integrated Dataset Summary (10 Months: June 2025 to March 2026):</strong>
+              <strong style="color:var(--text-primary);">Integrated Dataset Summary (16 Months: Jun 2025 – Jun 2026 &amp; Oct – Dec 12, 2026):</strong>
               <ul style="margin:8px 0 0 18px; padding:0; display:flex; flex-direction:column; gap:4px;">
-                <li><strong>Total Merged Orders:</strong> 17,798 Orders</li>
-                <li><strong>Gross Item Sales:</strong> CAD $570,542.45</li>
-                <li><strong>Marketplace Fees:</strong> CAD -$114,209.46</li>
-                <li><strong>Net Payout Revenue:</strong> CAD $287,047.04</li>
-                <li><strong>Reporting Duration Scope:</strong> 10 Months (June 2025, July 2025, August 2025, September 2025, October 2025, November 2025, December 2025, January 2026, February 2026, March 2026)</li>
+                <li><strong>Total Merged Orders:</strong> 24,339 Orders (+2,841 in Q4 2026)</li>
+                <li><strong>Gross Item Sales:</strong> CAD $775,727.69 (+CAD $89,392.92 in Q4 2026)</li>
+                <li><strong>Marketplace Fees:</strong> CAD -$160,051.19 (+CAD -$19,580.62 in Q4 2026)</li>
+                <li><strong>Net Payout Revenue:</strong> CAD $401,845.07 (+CAD $53,848.68 in Q4 2026)</li>
+                <li><strong>Average Rating:</strong> 4.18 / 5.0 ★ (529 verified customer reviews)</li>
+                <li><strong>Reporting Duration Scope:</strong> 16 Months (Jun 2025 – Jun 2026 + Oct 2026, Nov 2026, Dec 1–12, 2026)</li>
                 <li><strong>Email Notification Target:</strong> waelatef@hotmail.com</li>
               </ul>
             </div>
@@ -1139,7 +1123,7 @@ body:has(#chatbotPanel.open) #chatbotFab,
             <div style="width:36px; height:36px; border-radius:10px; background:var(--blue-600); display:flex; align-items:center; justify-content:center; color:white; font-weight:800;">AI</div>
             <div>
               <div style="font-weight:800; font-size:1.05rem; color:var(--text-primary);">AI Assistant</div>
-              <div style="font-size:0.75rem; color:var(--text-muted);">GPT-4o mini &bull; 10-Month Dataset</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">GPT-4o mini &bull; 16-Month Dataset</div>
             </div>
           </div>
 
@@ -1150,11 +1134,19 @@ body:has(#chatbotPanel.open) #chatbotFab,
 
           <div style="font-size:0.75rem; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Quick Operational Prompts</div>
           <div class="fs-quick-prompts" style="display:flex; flex-direction:column; gap:8px; overflow-y:auto; flex:1;">
+            <button class="fs-prompt-chip" data-prompt="Summarize Q4 2026 performance (Oct, Nov, Dec 1-12, 2026)" style="padding:10px 12px; background:var(--surface); border:1px solid var(--border); border-radius:8px; text-align:left; font-size:0.82rem; font-weight:600; color:var(--text-primary); cursor:pointer;">Q4 2026 Summary (Oct–Dec)</button>
             <button class="fs-prompt-chip" data-prompt="Give me net payout for each fulfillment method (delivery vs pickup)" style="padding:10px 12px; background:var(--surface); border:1px solid var(--border); border-radius:8px; text-align:left; font-size:0.82rem; font-weight:600; color:var(--text-primary); cursor:pointer;">Compare Delivery vs Pickup Payouts</button>
-            <button class="fs-prompt-chip" data-prompt="What are the top 10 best seller menu items and secondary basket add-ons?" style="padding:10px 12px; background:var(--surface); border:1px solid var(--border); border-radius:8px; text-align:left; font-size:0.82rem; font-weight:600; color:var(--text-primary); cursor:pointer;">Top 10 Menu Best Sellers</button>
-            <button class="fs-prompt-chip" data-prompt="Summarize financial sales, fees, and payout revenue for 10-month dataset" style="padding:10px 12px; background:var(--surface); border:1px solid var(--border); border-radius:8px; text-align:left; font-size:0.82rem; font-weight:600; color:var(--text-primary); cursor:pointer;">10-Month Financial Summary</button>
+            <button class="fs-prompt-chip" data-prompt="What are the top best seller menu items?" style="padding:10px 12px; background:var(--surface); border:1px solid var(--border); border-radius:8px; text-align:left; font-size:0.82rem; font-weight:600; color:var(--text-primary); cursor:pointer;">Top Menu Best Sellers</button>
+            <button class="fs-prompt-chip" data-prompt="Summarize financial sales, fees, and payout revenue for the 16-month dataset" style="padding:10px 12px; background:var(--surface); border:1px solid var(--border); border-radius:8px; text-align:left; font-size:0.82rem; font-weight:600; color:var(--text-primary); cursor:pointer;">16-Month Financial Summary</button>
             <button class="fs-prompt-chip" data-prompt="What are the main causes of offline downtime across branches?" style="padding:10px 12px; background:var(--surface); border:1px solid var(--border); border-radius:8px; text-align:left; font-size:0.82rem; font-weight:600; color:var(--text-primary); cursor:pointer;">Offline Downtime Causes</button>
             <button class="fs-prompt-chip" data-prompt="Which branch has the lowest customer rating and highest inaccuracy errors?" style="padding:10px 12px; background:var(--surface); border:1px solid var(--border); border-radius:8px; text-align:left; font-size:0.82rem; font-weight:600; color:var(--text-primary); cursor:pointer;">Branch Issues & Ratings</button>
+          </div>
+          <div style="margin-top:auto; padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:10px; font-size:0.78rem; line-height:1.5; color:var(--text-secondary);" id="fsDatasetSummary">
+            <strong>Full 16-Month Scope (Jun 2025 – Dec 2026)</strong><br>
+            Orders: 24,339 Total<br>
+            Gross Sales: CAD $775,727.69<br>
+            Net Payout: CAD $401,845.07<br>
+            Rating: 4.18 ★ &bull; Downtime: 11,572h
           </div>
         </aside>
 
@@ -1163,7 +1155,7 @@ body:has(#chatbotPanel.open) #chatbotFab,
           <header style="padding:14px 24px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; background:var(--surface-2);">
             <div>
               <h3 style="font-size:1.05rem; font-weight:800; color:var(--text-primary); margin:0;">AI Workspace Assistant</h3>
-              <p style="font-size:0.78rem; color:var(--text-muted); margin:0;">Full-Screen Mode &bull; OpenRouter GPT-4o mini &bull; 100% Data Access</p>
+              <p style="font-size:0.78rem; color:var(--text-muted); margin:0;">Full-Screen Mode &bull; 16-Month Verified Dataset (Jun 2025 – Dec 12, 2026)</p>
             </div>
             <button id="fsClearHeaderBtn" style="padding:6px 12px; background:none; border:1px solid var(--border); border-radius:8px; color:var(--text-muted); font-size:0.8rem; cursor:pointer; font-weight:600;">Clear</button>
           </header>
@@ -1171,14 +1163,14 @@ body:has(#chatbotPanel.open) #chatbotFab,
           <div class="chatbot-fs-messages" id="chatMessagesFs" style="flex:1; overflow-y:auto; padding:24px; display:flex; flex-direction:column; gap:16px;">
             <div class="chat-msg bot">
               <div class="msg-bubble">
-                Hello! I am your AI Operations Assistant for Ali Baba's Shawarma. I have 100% full access to all 9 Toronto stores, 10 reporting months, financial payouts, downtime causes, and menu best sellers. Ask me anything!
+                Hello! I am your AI Operations Assistant for Ali Baba's Shawarma. I have 100% full access to all 9 Toronto stores across 16 reporting months (Jun 2025 – Dec 12, 2026), including Q4 2026 payouts, downtime causes, ratings, and menu best sellers. Ask me anything!
               </div>
             </div>
           </div>
 
           <div class="chatbot-fs-input-area" style="padding:16px 24px; border-top:1px solid var(--border); background:var(--surface-2);">
             <div style="display:flex; gap:12px; align-items:center;">
-              <input type="text" id="chatInputFs" placeholder="Ask AI assistant about your full 10-month dataset... (e.g. compare delivery vs pickup net payout)" style="flex:1; padding:12px 18px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--text-primary); font-size:0.9rem;" />
+              <input type="text" id="chatInputFs" placeholder="Ask AI assistant about your full 16-month dataset... (e.g. summarize Q4 2026)" style="flex:1; padding:12px 18px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--text-primary); font-size:0.9rem;" />
               <button id="chatSendBtnFs" style="padding:12px 22px; border-radius:10px; background:var(--blue-600); color:white; border:none; font-weight:700; cursor:pointer; font-size:0.9rem;">Send</button>
             </div>
           </div>
@@ -1219,79 +1211,17 @@ body:has(#chatbotPanel.open) #chatbotFab,
   <div class="chat-input-area">
     <label class="upload-btn" for="chatFileInput" title="Attach file"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></label>
     <input type="file" id="chatFileInput" accept=".csv,.pdf,.txt" style="display:none" />
-    <textarea id="chatInput" class="chat-textarea" placeholder="Ask AI assistant about your full 10-month dataset..." rows="1"></textarea>
+    <textarea id="chatInput" class="chat-textarea" placeholder="Ask AI assistant about your full 16-month dataset..." rows="1"></textarea>
     <button class="send-btn" id="sendBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
-  </div>
-</div>
-
-<!-- ========== ENHANCED FULLSCREEN CHATBOT WORKSPACE ========== -->
-<div class="chatbot-fullscreen" id="chatbotFullscreen">
-  <div class="chatbot-fs-header">
-    <div class="chatbot-fs-title-area">
-      <div class="chatbot-fs-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg></div>
-      <div>
-        <span class="chatbot-fs-title">AI Workspace Assistant</span>
-        <span class="chatbot-fs-subtitle">Full-Screen Mode &bull; OpenRouter GPT-4o mini</span>
-      </div>
-    </div>
-    <div class="chatbot-fs-actions">
-      <button class="chatbot-fs-btn" id="chatbotFsClear">Clear Chat</button>
-      <button class="chatbot-fs-btn" id="chatbotFsClose">Exit Full-Screen</button>
-    </div>
-  </div>
-
-  <div class="chatbot-fs-body">
-    <!-- Left Workspace Sidebar -->
-    <aside class="chatbot-fs-sidebar">
-      <button class="fs-new-chat-btn" id="fsNewChatBtn">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        New Conversation
-      </button>
-
-      <div>
-        <div class="fs-sidebar-label">Suggested Prompts</div>
-        <div class="fs-quick-prompts">
-          <button class="fs-prompt-chip" data-prompt="Which branch generated the highest net payout revenue across all 10 months?">Top 10-Month Revenue</button>
-          <button class="fs-prompt-chip" data-prompt="What are the top seller items and secondary pairings?">Best Sellers & Cross-Selling</button>
-          <button class="fs-prompt-chip" data-prompt="What is the primary cause of downtime across all branches?">Downtime Root Causes</button>
-          <button class="fs-prompt-chip" data-prompt="What items are most commonly reported in order inaccuracy cases?">Top Inaccurate Items</button>
-        </div>
-      </div>
-
-      <div style="margin-top:auto;">
-        <div class="fs-sidebar-label">Dataset Summary</div>
-        <div class="fs-dataset-summary">
-          <strong>Source: aly-baba (48 Files)</strong><br>
-          Duration: Jun 2025 – Mar 2026 (10 Months)<br>
-          Orders: 17,798 Total<br>
-          Revenue: CAD $287,047.04<br>
-          Downtime: 3,080h Total
-        </div>
-      </div>
-    </aside>
-
-    <!-- Main Chat Workspace -->
-    <div class="chatbot-fs-chat-main">
-      <div class="chatbot-fs-messages" id="chatMessagesFs"></div>
-
-      <div class="chatbot-fs-input-area">
-        <div class="chatbot-fs-input-inner">
-          <label class="upload-btn" for="chatFileInputFs" title="Attach file"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></label>
-          <input type="file" id="chatFileInputFs" accept=".csv,.pdf,.txt" style="display:none" />
-          <textarea id="chatInputFs" class="chat-textarea" placeholder="Ask AI assistant about your full 10-month dataset..." rows="1"></textarea>
-          <button class="send-btn" id="sendBtnFs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
-        </div>
-      </div>
-    </div>
   </div>
 </div>
 
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-<script src="js/data.js?v=118.0"></script>
-<script src="js/charts.js?v=118.0"></script>
-<script src="js/calendar.js?v=118.0"></script>
-<script src="js/chatbot.js?v=118.0"></script>
-<script src="js/dashboard.js?v=118.0"></script>
+<script src="js/data.js?v=121.0"></script>
+<script src="js/charts.js?v=121.0"></script>
+<script src="js/calendar.js?v=121.0"></script>
+<script src="js/chatbot.js?v=121.0"></script>
+<script src="js/dashboard.js?v=121.0"></script>
 </body>
 </html>

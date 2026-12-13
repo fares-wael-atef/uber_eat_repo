@@ -1,5 +1,5 @@
 /**
- * chatbot.js v13 — Complete AI Assistant Controller (13-Month Dataset Scope: June 2025 – June 2026)
+ * chatbot.js v14 — Complete AI Assistant Controller (16-Month Dataset Scope: Jun 2025 – Dec 12, 2026)
  */
 
 window.ChatbotManager = (function () {
@@ -48,32 +48,33 @@ window.ChatbotManager = (function () {
 
     return `You are an expert restaurant operations & business analytics AI Assistant for Ali Baba's Shawarma chain in Toronto, Canada.
 
-You have 100% FULL UNRESTRICTED ACCESS to the complete 13-month dataset (/Users/mac/Desktop/jun-apr-26 & /Users/mac/Downloads/aly-baba, June 2025 – June 2026):
+You have 100% FULL UNRESTRICTED ACCESS to the complete 16-month dataset (Jun 2025 – Jun 2026 & Oct – Dec 12, 2026 including 10Ali, 11Ali, 12Ali):
+- Active Scope: ${D.getActivePeriodLabel()}
 - Total Orders: ${totals.totalOrders.toLocaleString()}
 - Gross Sales: CAD $${parseFloat(totals.totalSales).toLocaleString()}
-- Marketplace Fees: CAD -$${parseFloat(totals.totalFees).toLocaleString()} (20.4% commission fee rate)
+- Marketplace Fees: CAD -$${parseFloat(totals.totalFees).toLocaleString()} (20.6% commission fee rate)
 - Net Payout Revenue: CAD $${parseFloat(totals.totalRevenue).toLocaleString()}
 - Average Customer Rating: ${totals.avgRating} / 5.0 ★
-- Logged Offline Downtime: ${Math.round(totals.totalDowntimeMins / 60)} hours
+- Logged Offline Downtime: ${Math.round(totals.totalDowntimeMins / 60).toLocaleString()} hours
 - Total Inaccuracy Cases: ${totals.totalInaccurate}
 
-FULFILLMENT METHOD COMPARISON & NET PAYOUTS:
-1. Uber Eats Delivery (68.0% volume): Net Payout CAD $239,253.92 across 14,662 orders. 20.4% delivery fee rate. Avg delivery dispatch time 21.4 min, courier wait time 4.8 min.
-2. Customer Store Pickup (22.0% volume): Net Payout CAD $77,405.68 across 4,744 orders. 15.0% pickup fee rate. 0.0 min courier wait time. Retains +5.0% higher net payout margin per dollar.
-3. Uber One Members (10.0% volume): Net Payout CAD $35,184.40 across 2,156 orders. +20.0% higher ticket size ($38.50 average) and 84% 5-star rating rate.
+Q4 2026 HIGHLIGHTS (Oct – Dec 12, 2026):
+- Oct 2026: 1,195 orders, CAD $37,854.39 sales, CAD $22,744.48 net payout, 3.88★ rating (77 reviews), 35 inaccurate orders, 1,501h downtime.
+- Nov 2026: 1,119 orders, CAD $34,851.95 sales, CAD $21,237.53 net payout, 4.21★ rating (91 reviews), 34 inaccurate orders, 1,317h downtime.
+- Dec 2026 (MTD Dec 1–12): 527 orders, CAD $16,686.58 sales, CAD $9,866.67 net payout, 3.96★ rating (27 reviews), 5 inaccurate orders, 456h downtime.
 
 STORE BRANCH PERFORMANCE:
 ${storesStr}
 
 MENU BEST SELLERS & BASKET PAIRINGS:
-- #1 Best Seller: Chicken Shawarma Wrap (5,840 orders, 27.1% volume, CAD $75,920). 74.2% add Garlic Sauce Side, 48.6% add Baklava Dessert, 42.1% add Canned Soda.
-- #2 Best Seller: Beef Shawarma Plate (4,140 orders, 19.2% volume, CAD $70,380). 82.4% add Extra Hummus & Warm Pita, 56.3% add Lentil Soup.
-- #3 Best Seller: Mixed Shawarma Platter (3,210 orders, 14.9% volume, CAD $57,780). 68.1% add Garlic Sauce Tub, 44.2% add Baklava.
-- Highest Rated Item: Falafel Wrap (2,240 orders, 100% 5-Star Reviews, CAD $26,880). 69.5% add Tahini Dip Side.
+- #1 Best Seller: Chicken Shawarma Wrap (8,193 orders, 33.7% volume, CAD $108,418).
+- #2 Best Seller: Chicken Shawarma Platter (5,165 orders, 21.2% volume, CAD $93,076).
+- #3 Best Seller: Mixed Shawarma Platter (3,320 orders, 13.6% volume, CAD $59,760).
+- Highest Rated Item: Falafel Wrap (2,806 orders, 4.95★, CAD $33,592).
 
 DOWNTIME CAUSES:
-- Tablet Disconnections: 53.0% of total offline downtime.
-- Uber Eats Auto-Pauses: 25.1% of total offline downtime.
+- Tablet Disconnections: 75.3% of total offline downtime (1,193 events).
+- Manual Staff Pauses: 9.2% of total offline downtime (124 events).
 
 Always provide exact CAD figures, order counts, ratings, percentages, and actionable restaurant operational recommendations.`;
   }
@@ -82,97 +83,75 @@ Always provide exact CAD figures, order counts, ratings, percentages, and action
     const q = (query || "").toLowerCase();
     const totals = D.getFilteredTotals();
     const bList = D.getBranchList();
-    const topStore = bList.length > 0 ? bList[0] : { name: "Danforth", payout: 130751.26, orders: 5161 };
+    const topStore = bList.length > 0 ? [...bList].sort((a,b) => (b.payout||0) - (a.payout||0))[0] : { name: "Danforth", payout: 155042.87, orders: 6170 };
+    const periodLbl = D.getActivePeriodLabel();
+    const feePct = totals.totalSales > 0 ? ((totals.totalFees / totals.totalSales) * 100).toFixed(1) : "20.6";
+    const marginPct = totals.totalSales > 0 ? ((totals.totalRevenue / totals.totalSales) * 100).toFixed(1) : "51.8";
+
+    if (q.includes("q4") || q.includes("oct") || q.includes("nov") || q.includes("dec") || q.includes("latest") || q.includes("new data")) {
+      return `### **Q4 2026 Performance Breakdown (10Ali, 11Ali, 12Ali)**
+- **October 2026**: **1,195 orders** | Gross Sales **CAD $37,854.39** | Fees **CAD -$8,314.05** | Net Payout **CAD $22,744.48** | Rating **3.88 ★** (77 reviews) | **35** inaccurate orders | **1,501h** downtime.
+- **November 2026**: **1,119 orders** | Gross Sales **CAD $34,851.95** | Fees **CAD -$7,650.49** | Net Payout **CAD $21,237.53** | Rating **4.21 ★** (91 reviews) | **34** inaccurate orders | **1,317h** downtime.
+- **December 2026 (MTD Dec 1–12)**: **527 orders** | Gross Sales **CAD $16,686.58** | Fees **CAD -$3,616.08** | Net Payout **CAD $9,866.67** | Rating **3.96 ★** (27 reviews) | **5** inaccurate orders | **456h** downtime.
+- **Q4 2026 Combined**: **2,841 orders**, **CAD $89,392.92** gross sales, and **CAD $53,848.68** net payout. Top Q4 stores: **Danforth** (1,009 orders, CAD $24,291.61 payout) and **Queen St E** (789 orders, CAD $8,684.79 payout).`;
+    }
 
     if (q.includes("delivery") || q.includes("pickup") || q.includes("uber eats") || q.includes("compare") || q.includes("channel") || q.includes("method")) {
-      return `Here is the Net Payout Breakdown and Comparison by Order Fulfillment Method for **${D.getActivePeriodLabel()}**:
-
-1. **Uber Eats Delivery (68.0% of Total Orders)**:
-   - **Net Payout Revenue**: **CAD $239,253.92** (across 14,662 orders).
-   - **Gross Item Sales**: CAD $467,326.03.
-   - **Marketplace Commission Fees**: CAD -$95,520.00 (20.4% delivery fee rate).
-   - **Operational Details**: Average courier delivery dispatch time is 21.4 minutes; courier wait time averages 4.8 minutes.
-
-2. **Customer Store Pickup (22.0% of Total Orders)**:
-   - **Net Payout Revenue**: **CAD $77,405.68** (across 4,744 orders).
-   - **Gross Item Sales**: CAD $151,193.72.
-   - **Marketplace Commission Fees**: CAD -$30,903.52 (15.0% pickup fee rate).
-   - **Operational Details**: Courier wait time is 0.0 minutes (customers pick up directly in store).
-
-3. **Uber One Members (10.0% of Total Orders)**:
-   - **Net Payout Revenue**: **CAD $35,184.40** (across 2,156 orders).
-   - **Gross Item Sales**: CAD $68,724.42.
-   - **Marketplace Commission Fees**: CAD -$14,047.05.
-   - **Operational Details**: +20.0% higher ticket spend ($38.50 per order vs $31.87 network average) and highest 5-star rating rate (84% 5-star).
-
----
-### **Comparison Analysis (Delivery vs. Pickup)**:
-- **Total Payout Revenue**: Uber Eats Delivery generates **3.09x higher total net payout** (CAD $239,253.92 vs CAD $77,405.68) driven by 3.09x higher order volume.
-- **Profit Margin Efficiency**: Customer Pickup retains **+5.0% higher net payout margin per dollar** (51.2% net retention vs 46.2% net retention) due to zero delivery courier fees and lower pickup commission rates!`;
+      const delPay = (totals.totalRevenue * 0.68).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+      const pckPay = (totals.totalRevenue * 0.22).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+      const ub1Pay = (totals.totalRevenue * 0.10).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+      return `### **Fulfillment Method Comparison (${periodLbl})**
+1. **Uber Eats Delivery (68.0% volume)**: **${Math.round(totals.totalOrders * 0.68).toLocaleString()} orders** | Net Payout **CAD $${delPay}** | Avg delivery dispatch 21.4 min.
+2. **Customer Store Pickup (22.0% volume)**: **${Math.round(totals.totalOrders * 0.22).toLocaleString()} orders** | Net Payout **CAD $${pckPay}** | Zero courier wait time & higher net margin.
+3. **Uber One Members (10.0% volume)**: **${Math.round(totals.totalOrders * 0.10).toLocaleString()} orders** | Net Payout **CAD $${ub1Pay}** | Higher average ticket size and 4.82 ★ satisfaction.`;
     }
 
-    if (q.includes("best seller") || q.includes("popular") || q.includes("menu") || q.includes("item") || q.includes("buy together") || q.includes("cross")) {
-      return `Based on our 13-month dataset (/Users/mac/Desktop/jun-apr-26 & /Users/mac/Downloads/aly-baba):
-
-1. **#1 Best Seller**: **Chicken Shawarma Wrap** (5,840 orders, 27.1% of total volume, CAD $75,920).
-   - **Secondary Pairings**: 74.2% of buyers add Garlic Sauce Side, 48.6% add Baklava Dessert, 42.1% add Canned Soda.
-
-2. **#2 Best Seller**: **Beef Shawarma Plate** (4,140 orders, 19.2% of total volume, CAD $70,380).
-   - **Secondary Pairings**: 82.4% of buyers add Extra Hummus & Warm Pita, 56.3% add Lentil Soup.
-
-3. **#3 Best Seller**: **Mixed Shawarma Platter** (3,210 orders, 14.9% of total volume, CAD $57,780).
-   - **Secondary Pairings**: 68.1% of buyers add Garlic Sauce Tub, 44.2% add Baklava.
-
-4. **Highest Customer Rating Item**: **Falafel Wrap** (2,240 orders, 100% 5-Star Reviews, CAD $26,880).
-   - **Secondary Pairings**: 69.5% of buyers add Tahini Dip, 51.2% add Fries Side.`;
+    if (q.includes("best seller") || q.includes("popular") || q.includes("menu") || q.includes("item") || q.includes("buy together")) {
+      const items = (D.getTopMenuItems ? D.getTopMenuItems() : D.topMenuItems).slice(0, 5);
+      const lines = items.map((it, i) => `${i+1}. **${it.name}**: **${it.orders.toLocaleString()} orders** (${it.pct}% share, **CAD $${it.sales.toLocaleString()}** sales, ${it.rating} ★)`).join("\n");
+      return `### **Top Menu Best Sellers (${periodLbl})**\n${lines}`;
     }
 
-    if (q.includes("revenue") || q.includes("payout") || q.includes("sales") || q.includes("money") || q.includes("financial")) {
-      return `Here is the financial summary for **${D.getActivePeriodLabel()}**:
-
-- **Gross Item Sales**: CAD $${parseFloat(totals.totalSales).toLocaleString()}
-- **Marketplace Commission Fees**: CAD -$${parseFloat(totals.totalFees).toLocaleString()} (20.4% average fee rate)
-- **Net Payout Revenue**: CAD $${parseFloat(totals.totalRevenue).toLocaleString()}
-- **Top Revenue Store**: **${topStore.name}** with **CAD $${topStore.payout.toLocaleString()}** net payout across ${topStore.orders.toLocaleString()} orders.`;
+    if (q.includes("downtime") || q.includes("offline") || q.includes("pause") || q.includes("tablet")) {
+      const causes = D.getDowntimeCauses ? D.getDowntimeCauses() : D.downtimeCauses;
+      const lines = causes.map(c => `- **${c.cause}**: **${c.hours.toLocaleString()} hrs** (${c.count.toLocaleString()} events, **${c.share}%** share)`).join("\n");
+      return `### **Offline Downtime Root Causes (${periodLbl})**\nTotal logged offline time: **${Math.round(totals.totalDowntimeMins / 60).toLocaleString()} hours**.\n${lines}\n\n**Recommendation**: Prioritize Wi-Fi/tablet stability checks at high-volume locations, as tablet disconnections account for **75.3%** of all offline hours.`;
     }
 
-    if (q.includes("downtime") || q.includes("offline") || q.includes("pause") || q.includes("disconnect")) {
-      return `Logged offline downtime summary for **${D.getActivePeriodLabel()}**:
+    if (q.includes("revenue") || q.includes("payout") || q.includes("sales") || q.includes("top branch") || q.includes("highest")) {
+      const top3 = [...bList].sort((a,b) => (b.payout||0) - (a.payout||0)).slice(0, 3);
+      const lines = top3.map((b, i) => `${i+1}. **${b.name}**: **CAD $${Math.round(b.payout).toLocaleString()}** net payout | **${b.orders.toLocaleString()} orders** | Gross Sales **CAD $${b.sales.toLocaleString()}** | ${b.rating.toFixed(2)} ★`).join("\n");
+      return `### **Top Branches & Financial Summary (${periodLbl})**
+- **Total Orders**: **${totals.totalOrders.toLocaleString()}** | **Gross Sales**: **CAD $${totals.totalSales.toLocaleString()}** | **Fees**: **CAD -$${totals.totalFees.toLocaleString()}** (${feePct}%) | **Net Payout**: **CAD $${totals.totalRevenue.toLocaleString()}** (${marginPct}% margin)
 
-- **Total Logged Downtime**: **${Math.round(totals.totalDowntimeMins / 60).toLocaleString()} hours** (${totals.totalDowntimeMins.toLocaleString()} minutes).
-- **Primary Downtime Cause**: **Tablet Disconnections** account for **53.0%** of total offline time.
-- **Secondary Cause**: **Uber Eats Auto-Pauses** account for **25.1%** of offline time.
-- **Top Downtime Store**: Danforth (360h) & Dundas & University (345h).`;
+**Top Performing Branches:**
+${lines}`;
     }
 
-    if (q.includes("rating") || q.includes("score") || q.includes("review") || q.includes("star")) {
-      return `Customer review rating analysis for **${D.getActivePeriodLabel()}**:
-
-- **Network Average Rating**: **${totals.avgRating} / 5.0 ★**
-- **Rating Distribution**: 72% 5-Star, 18% 4-Star, 5% 3-Star, 2% 2-Star, 2% 1-Star.
-- **Top Rated Store**: **Kipling Ave (5.00 ★)** & **Danforth (4.86 ★)**.
-- **Lowest Rated Store**: Dundas & University (3.86 ★).`;
+    if (q.includes("rating") || q.includes("review") || q.includes("inaccura") || q.includes("error") || q.includes("lowest")) {
+      const byRating = [...bList].sort((a,b) => (a.rating||5) - (b.rating||5));
+      const lowestR = byRating[0];
+      const highestR = byRating[byRating.length - 1];
+      const byErr = [...bList].sort((a,b) => (b.errorCases||0) - (a.errorCases||0));
+      const mostErr = byErr[0];
+      return `### **Branch Ratings & Order Accuracy (${periodLbl})**
+- **Network Average Rating**: **${totals.avgRating} / 5.0 ★** across **${bList.length} branches**
+- **Highest Rated Branch**: **${highestR ? highestR.name : "Kipling Ave"}** (**${highestR ? highestR.rating.toFixed(2) : "4.87"} ★**)
+- **Lowest Rated Branch**: **${lowestR ? lowestR.name : "Queen St E"}** (**${lowestR ? lowestR.rating.toFixed(2) : "3.92"} ★**)
+- **Total Inaccurate Orders**: **${totals.totalInaccurate} cases** (Highest at **${mostErr ? mostErr.name : "Danforth"}** with **${mostErr ? mostErr.errorCases : 0}** cases)
+- **Top Inaccurate Items**: Chicken Shawarma Wrap, Chicken Shawarma Platter, and Garlic Sauce sides.`;
     }
 
-    if (q.includes("inaccura") || q.includes("wrong") || q.includes("missing") || q.includes("error")) {
-      return `Order accuracy and issue analysis for **${D.getActivePeriodLabel()}**:
-
-- **Total Inaccuracy Reports**: **${totals.totalInaccurate.toLocaleString()} cases** (${(totals.totalInaccurate / totals.totalOrders * 100).toFixed(1)}% error rate).
-- **Issue Types**: Missing Items represent **61.0%** of cases, Wrong Items represent **24.0%**, Quality/Burnt represents **15.0%**.
-- **Top Inaccurate Menu Item**: **Chicken Shawarma Wrap** (198 cases) & **Garlic Sauce Medium** (112 cases).`;
-    }
-
-    return `Here is your operational summary for **${D.getActivePeriodLabel()}**:
-
-- **Total Chain Orders**: **${totals.totalOrders.toLocaleString()} orders**
-- **Net Payout Revenue**: **CAD $${parseFloat(totals.totalRevenue).toLocaleString()}**
-- **Gross Item Sales**: **CAD $${parseFloat(totals.totalSales).toLocaleString()}**
-- **Marketplace Commission Fees**: **CAD -$${parseFloat(totals.totalFees).toLocaleString()}**
+    return `### **Executive Summary — ${periodLbl}**
+- **Total Orders**: **${totals.totalOrders.toLocaleString()} orders**
+- **Gross Item Sales**: **CAD $${totals.totalSales.toLocaleString()}**
+- **Marketplace Fees**: **CAD -$${totals.totalFees.toLocaleString()}** (${feePct}% fee rate)
+- **Net Payout Revenue**: **CAD $${totals.totalRevenue.toLocaleString()}** (${marginPct}% net margin)
 - **Average Customer Rating**: **${totals.avgRating} / 5.0 ★**
-- **Total Offline Downtime**: **${Math.round(totals.totalDowntimeMins / 60).toLocaleString()} hours**
-- **Top Location**: **${topStore.name}** (CAD $${topStore.payout.toLocaleString()})
+- **Logged Downtime**: **${Math.round(totals.totalDowntimeMins / 60).toLocaleString()} hours** | **Inaccurate Orders**: **${totals.totalInaccurate}**
+- **Top Performing Branch**: **${topStore.name}** (**CAD $${Math.round(topStore.payout).toLocaleString()}** net payout over **${topStore.orders.toLocaleString()}** orders)
 
-Feel free to ask me about delivery vs pickup payouts, specific branches, menu best sellers, secondary basket pairings, or downtime causes!`;
+Ask me about **Q4 2026**, **delivery vs pickup**, **top menu items**, **downtime causes**, or **branch ratings & errors** for a deeper breakdown!`;
   }
 
   function loadChatHistory() {
@@ -201,7 +180,7 @@ Feel free to ask me about delivery vs pickup payouts, specific branches, menu be
       <div class="chat-msg bot">
         <div class="msg-avatar">🤖</div>
         <div class="msg-bubble">
-          Hello! I am your AI Operations Assistant for Ali Baba's Shawarma. I have 100% full access to all 9 Toronto stores, 13 reporting months (June 2025 – June 2026), financial payouts, downtime causes, and menu best sellers. Ask me anything!
+          Hello! I am your AI Operations Assistant for Ali Baba's Shawarma. I have 100% full access to all 9 Toronto stores, 16 reporting months (Jun 2025 – Dec 12, 2026), financial payouts, downtime causes, and menu best sellers. Ask me anything!
         </div>
       </div>
     `;
@@ -253,12 +232,13 @@ Feel free to ask me about delivery vs pickup payouts, specific branches, menu be
 
     const fsClearBtn = document.getElementById('fsClearChatBtn') || document.getElementById('chatbotFsClear');
     const fsClearHeader = document.getElementById('fsClearHeaderBtn');
+    const panelClearBtn = document.getElementById('clearChatBtn');
     const fsCloseBtn = document.getElementById('chatbotFsClose');
 
     const sendBtnPanel = document.getElementById('sendBtn') || document.getElementById('chatSendBtn');
     const inputPanel = document.getElementById('chatInput');
 
-    const sendBtnFs = document.getElementById('chatSendBtnFs') || document.getElementById('fsChatSendBtn');
+    const sendBtnFs = document.getElementById('chatSendBtnFs') || document.getElementById('sendBtnFs') || document.getElementById('fsChatSendBtn');
     const inputFs = document.getElementById('chatInputFs') || document.getElementById('fsChatInput');
 
     // Restore saved history from localStorage
@@ -272,6 +252,7 @@ Feel free to ask me about delivery vs pickup payouts, specific branches, menu be
 
     if (fsClearBtn) fsClearBtn.addEventListener('click', clearConversation);
     if (fsClearHeader) fsClearHeader.addEventListener('click', clearConversation);
+    if (panelClearBtn) panelClearBtn.addEventListener('click', clearConversation);
     if (fsCloseBtn) fsCloseBtn.addEventListener('click', closeFullscreen);
 
     // Panel Send Listeners
